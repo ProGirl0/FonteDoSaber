@@ -1,0 +1,128 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+@keyframes slideIn {
+    0% { transform: translateX(100px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes rotateIn {
+    0% { transform: rotate(180deg); opacity: 0; }
+    100% { transform: rotate(0deg); opacity: 1; }
+}
+.hero-animation {
+    animation: slideIn 1s ease-in-out;
+}
+.hero-image {
+    animation: rotateIn 1.5s ease-in-out, floating 3s ease-in-out infinite;
+}
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+.menu-item {
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgb(11, 182, 185);
+    overflow: hidden;
+}
+.menu-item.active, .menu-item:hover {
+    width: 120px;
+    border-radius: 25px;
+    justify-content: center;
+}
+.menu-item span {
+    display: none;
+}
+.menu-item.active span, .menu-item:hover span {
+    display: inline;
+    color: white;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.nav-title {
+font-size: 1.5rem;
+font-weight: bold;
+color: white;
+text-align: left;
+}
+.logo{
+width: 140px;
+height:90px;
+
+& img{
+width: 100%;
+height:100%;
+}
+}
+/* Adicione isso ao seu CSS existente */
+.menu-item a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    padding: 0 15px;
+}
+
+.menu-item i {
+    font-size: 1.2rem;
+}
+
+/* Garantir que o logo não fique muito grande em telas pequenas */
+@media (max-width: 768px) {
+    .logo {
+        width: 100px;
+        height: 64px;
+    }
+    
+    .menu-item {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .menu-item.active, .menu-item:hover {
+        width: 100px;
+    }
+}
+
+/* Adicione ao seu CSS existente */
+.entrar-item {
+    background-color: transparent !important;
+    border: 2px solid rgb(11, 182, 185);
+}
+
+.entrar-item a {
+    color: rgb(11, 182, 185) !important;
+}
+
+.entrar-item:hover {
+    background-color: rgb(11, 182, 185) !important;
+}
+
+.entrar-item:hover a {
+    color: white !important;
+}
+
+/* Ajuste para o hover e active */
+.menu-item:not(.entrar-item).active, 
+.menu-item:not(.entrar-item):hover {
+    width: 120px;
+    border-radius: 25px;
+    justify-content: center;
+    background-color: rgb(11, 182, 185);
+}
+
+/* Garantir que o span do entrar também apareça no hover */
+.entrar-item:hover span {
+    display: inline !important;
+    color: white !important;
+    font-weight: bold;
+    margin-left: 10px;
+}

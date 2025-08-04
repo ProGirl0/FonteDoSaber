@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+}
+
+.animate-shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Dark mode transitions */
+.dark .dark\:transition-colors {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+
+
+    /* Animação do link */
+    @keyframes pulse-horizontal {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(5px); }
+    }
+    
+    .animate-pulse-horizontal {
+        animation: pulse-horizontal 2s infinite;
+    }
+    
+    @keyframes bounce-horizontal {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+    }
+    
+    .animate-bounce-horizontal {
+        animation: bounce-horizontal 1s infinite;
+    }
+    
+    /* Efeito de zoom suave nos cards */
+    .course-card img {
+        transition: transform 0.3s ease;
+    }
+    
+    .course-card:hover img {
+        transform: scale(1.05);
+    }
